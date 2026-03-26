@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HKTECHGOD</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: #111;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px red, 0 0 60px red;
+    width: 320px;
+    text-align: center;
+}
+
+/* 🔥 LOGO STYLE */
+.logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid red;
+    box-shadow: 0 0 15px red;
+}
+
+h2 { color: red; text-shadow: 0 0 10px red; }
+
+input {
+    width: 90%;
+    padding: 12px;
+    border: 2px solid red;
+    border-radius: 10px;
+    background: black;
+    color: white;
+    margin-top: 20px;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+.red-btn { background: red; color: white; }
+.white-btn { background: white; color: black; }
+
+.label { color: white; margin-top: 10px; }
+
+.value, .signal, .number {
+    border: 2px solid red;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.value { color: yellow; }
+.signal { color: orange; }
+.number { color: lime; }
+
+.timer {
+    color: cyan;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="login">
+    <h2>HKTECHGOD — Enter Passcode</h2>
+    <input type="password" id="key" placeholder="Enter Key">
+    <button class="red-btn" onclick="unlock()">Unlock</button>
+    <div id="msg"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="box hidden" id="dashboard">
+
+    <!-- 🔥 YOUR IMAGE HERE -->
+    <img src="https://imaginative-teal-lply9dyje2.edgeone.app/MargaXyz.jpg" class="logo">
+
+    <h2>🔥 HKTECHGOD Prediction 🔥</h2>
+
+    <div class="label">PERIOD:</div>
+    <div class="value" id="period">--</div>
+
+    <div class="label">TIME LEFT:</div>
+    <div class="timer" id="timer">30</div>
+
+    <div class="label">SIGNAL:</div>
+    <div class="signal" id="signal">--</div>
+
+    <div class="label">PREDICTED NUMBERS:</div>
+    <div class="number" id="number">--</div>
+
+    <button class="white-btn" onclick="manualPredict()">Refresh</button>
+</div>
+
+<script>
+
+// 🔐 LOGIN
+function unlock() {
+    let key = document.getElementById("key").value;
+
+    if (key === "hktechgod313") {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        startSystem();
+    } else {
+        document.getElementById("msg").innerHTML = "❌ Wrong Key";
+    }
+}
+
+// ⏱ SYSTEM VARIABLES
+let currentPeriod = 0;
+let currentSignal = "";
+let currentNumber = "";
+let timeLeft = 30;
+
+// 🚀 START SYSTEM
+function startSystem() {
+    generateRound();
+    setInterval(runTimer, 1000);
+}
+
+// ⏳ TIMER LOOP
+function runTimer() {
+    timeLeft--;
+    document.getElementById("timer").innerHTML = timeLeft;
+
+    if (timeLeft <= 0) {
+        generateRound();
+        timeLeft = 30;
+    }
+}
+
+// 🔄 NEW ROUND
+function generateRound() {
+
+    currentPeriod = Math.floor(Date.now() / 1000);
+    document.getElementById("period").innerHTML = currentPeriod;
+
+    let last = localStorage.getItem("lastSignal") || "Big";
+    let count = parseInt(localStorage.getItem("count")) || 0;
+
+    count++;
+
+    if (count % 3 === 0) {
+        currentSignal = (last === "Big") ? "Small" : "Big";
+    } else {
+        currentSignal = last;
+    }
+
+    document.getElementById("signal").innerHTML = currentSignal;
+
+    let num1, num2;
+
+    if (currentSignal === "Big") {
+        num1 = 7 + Math.floor(Math.random() * 3);
+        num2 = 6 + Math.floor(Math.random() * 4);
+    } else {
+        num1 = Math.floor(Math.random() * 4);
+        num2 = Math.floor(Math.random() * 5);
+    }
+
+    currentNumber = num1 + "/" + num2;
+    document.getElementById("number").innerHTML = currentNumber;
+
+    localStorage.setItem("lastSignal", currentSignal);
+    localStorage.setItem("count", count);
+}
+
+// 🔁 MANUAL REFRESH
+function manualPredict() {
+    document.getElementById("signal").innerHTML = currentSignal;
+    document.getElementById("number").innerHTML = currentNumber;
+}
+
+</script>
+
+</body>
+  </html>
